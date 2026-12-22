@@ -51,7 +51,7 @@ The DE10-Lite uses **active-low** 7-segment displays (`0` = segment ON, `1` = se
 * `counterEn.vhd` — Parameterized modulo-M counter with synchronous enable and single-cycle carry-out pulse.
 * `hex7seg.vhd` — Active-low 7-segment display decoder.
 * `tb/timer_tb.vhd` — ModelSim testbench verifying reset, run/pause control, and `59 -> 00` rollover behavior.
-* `docs/timer_tb_rollover.PNG` — ModelSim simulation waveform showing reset, pause/resume, and minute/second rollover.
+* `docs/timer_tb_rollover.png` — ModelSim simulation waveform showing reset, pause/resume, and minute/second rollover.
 
 ---
 
