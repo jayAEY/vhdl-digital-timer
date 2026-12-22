@@ -62,7 +62,7 @@ The DE10-Lite uses **active-low** 7-segment displays (`0` = segment ON, `1` = se
 * Built a standalone testbench (`timer_tb.vhd`) that overrides `CLK_DIV => 4` so multi-minute rollovers can be verified in microseconds rather than real time.
 * Tested asynchronous active-low reset (`l_reset`), pause/resume toggling (`run_timer`), and cascading rollover from `00:59` to `01:00` across `HEX0`–`HEX3`.
 
-![ModelSim Timer Rollover Waveform](docs/timer_tb_rollover.png
+![ModelSim Timer Rollover Waveform](docs/timer_tb_rollover.png)
 
 ### 🛠️ Hardware Testing (Terasic DE10-Lite)
 
