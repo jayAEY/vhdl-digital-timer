@@ -25,6 +25,24 @@ The design uses a clock prescaler, cascading modulo counters for seconds and min
 | **Seconds Tens** | `secTens` | `HEX1` | 6 |
 | **Seconds Ones** | `secOnes` | `HEX0` | 10 |
 
+### 🔢 7-Segment Display Encoding (`hex7seg.vhd`)
+
+The DE10-Lite uses **active-low** 7-segment displays (`0` = segment ON, `1` = segment OFF) ordered `y(0 to 6)` corresponding to segments `a` through `g`:
+
+| Digit | Binary Input (`d`) | Active-Low Output (`y(0 to 6)`) |
+| :---: | :---: | :---: |
+| **0** | `0000` | `0000001` |
+| **1** | `0001` | `1001111` |
+| **2** | `0010` | `0010010` |
+| **3** | `0011` | `0000110` |
+| **4** | `0100` | `1001100` |
+| **5** | `0101` | `0100100` |
+| **6** | `0110` | `0100000` |
+| **7** | `0111` | `0001111` |
+| **8** | `1000` | `0000000` |
+| **9** | `1001` | `0000100` |
+
+
 ---
 
 ## 📂 Repository Structure
@@ -33,7 +51,7 @@ The design uses a clock prescaler, cascading modulo counters for seconds and min
 * `counterEn.vhd` — Parameterized modulo-M counter with synchronous enable and single-cycle carry-out pulse.
 * `hex7seg.vhd` — Active-low 7-segment display decoder.
 * `tb/timer_tb.vhd` — ModelSim testbench verifying reset, run/pause control, and `59 -> 00` rollover behavior.
-* `docs/timer_rollover_waveform.png` — ModelSim simulation waveform showing reset, pause/resume, and minute/second rollover.
+* `docs/timer_tb_rollover.PNG` — ModelSim simulation waveform showing reset, pause/resume, and minute/second rollover.
 
 ---
 
@@ -44,12 +62,14 @@ The design uses a clock prescaler, cascading modulo counters for seconds and min
 * Built a standalone testbench (`timer_tb.vhd`) that overrides `CLK_DIV => 4` so multi-minute rollovers can be verified in microseconds rather than real time.
 * Tested asynchronous active-low reset (`l_reset`), pause/resume toggling (`run_timer`), and cascading rollover from `00:59` to `01:00` across `HEX0`–`HEX3`.
 
-![ModelSim Timer Rollover Waveform](docs/timer_rollover_waveform.png)
+![ModelSim Timer Rollover Waveform](docs/timer_tb_rollover.png
 
 ### 🛠️ Hardware Testing (Terasic DE10-Lite)
 
 * Synthesized and programmed onto a **Terasic DE10-Lite FPGA board (Intel MAX 10)** using **Intel Quartus Prime**.
 * Verified real-time 1 Hz counting, slide-switch pause/resume (`run_timer`), pushbutton reset (`l_reset`), and active-low output mapping on `HEX0`–`HEX3`.
+
+
 
 ### FPGA Pin Assignments
 
